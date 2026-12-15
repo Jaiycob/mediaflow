@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization - MediaFlow Publisher</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#1a1a1a}
+code,textarea{font-family:ui-monospace,Menlo,Consolas,monospace}
+textarea{width:100%;min-height:90px;padding:8px;box-sizing:border-box}
+button{padding:8px 14px;font-size:15px;cursor:pointer}
+a{color:#0b5fff}
+</style>
+</head>
+<body>
+<h1>MediaFlow Publisher</h1>
+<div id="ok" hidden>
+  <p>TikTok authorization received. Your account is now connected.</p>
+  <p>This page does not store or send anything. Copy the code below and keep it private; it can be used only once and expires quickly.</p>
+  <textarea id="code" readonly></textarea>
+  <p><button id="copy" type="button">Copy code</button></p>
+</div>
+<div id="ko" hidden>
+  <p>No authorization code was found in this address. If you cancelled the authorization on TikTok, you can start again from the application.</p>
+</div>
+<p><a href="index.html">Back to home</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code'), err = p.get('error');
+  if(code && !err){
+    document.getElementById('ok').hidden = false;
+    document.getElementById('code').value = code;
+    document.getElementById('copy').onclick = function(){
+      var t = document.getElementById('code'); t.select();
+      try{ document.execCommand('copy'); this.textContent='Copied'; }catch(e){}
+    };
+  } else {
+    document.getElementById('ko').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
