@@ -23,7 +23,7 @@ function encryptTokens(data, password) {
     Buffer.from("Salted__"),
     salt,
     encrypted
-  ]).toString("base64");
+  ]);
 }
 
 module.exports = async (req, res) => {
@@ -136,7 +136,7 @@ module.exports = async (req, res) => {
       },
       body: JSON.stringify({
         message: "Mise à jour sécurisée des jetons TikTok",
-        content: encrypted,
+        content: encrypted.toString("base64"),
         sha: currentFile.sha,
         branch: BRANCH
       })
